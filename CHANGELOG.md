@@ -1,5 +1,16 @@
 ### Changelog All notable changes to this project will be documented in this file.
 
+### [v0.0.46](https://github.com/JonnyDeates/koi-pool/compare/v0.0.44...v0.0.46)  - (5 December 2026)
+
+#### Fixes
+
+- fix: fixes the styling for the floating label input button. [`77b53ec`](https://github.com/JonnyDeates/koi-pool/commit/77b53ec817d82355bccbb85df647d54d82520312)
+
+#### Chores
+
+- chore: Updates floating text color and background colors. [`7577d26`](https://github.com/JonnyDeates/koi-pool/commit/7577d2631aa038f670621e0a9ce5f3bec4109aa3)
+- chore: modifies how floating label style is applied [`5b5c1f6`](https://github.com/JonnyDeates/koi-pool/commit/5b5c1f6fa8e89e2525ce82b92b9835bbb813b9c6)
+
 ### [v0.0.44](https://github.com/JonnyDeates/koi-pool/compare/v0.0.43...v0.0.44)  - (25 December 2024)
 
 #### Fixes
