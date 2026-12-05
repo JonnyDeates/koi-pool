@@ -1,5 +1,11 @@
 ### Changelog All notable changes to this project will be documented in this file.
 
+### [v0.0.48](https://github.com/JonnyDeates/koi-pool/compare/v0.0.47...v0.0.48)  - (5 December 2026)
+
+#### Fixes
+
+- fix: improves Select dropdown positioning and modal scroll lock. [`578282f`](https://github.com/JonnyDeates/koi-pool/commit/578282f1a787e4abf4ac16aabdc4ea793f0c99cf)
+
 ### [v0.0.47](https://github.com/JonnyDeates/koi-pool/compare/v0.0.46...v0.0.47)  - (5 December 2026)
 
 #### Fixes
