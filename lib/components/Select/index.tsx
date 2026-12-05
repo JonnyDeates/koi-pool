@@ -31,6 +31,7 @@ export function Select<T extends string | number | symbol, >(
     }: SelectProps<T>) {
     const [isOpen, setIsOpen] = useState<boolean>(false);
     const [startClosingAnimation, setStartClosingAnimation] = useState<boolean>(false);
+    const [position, setPosition] = useState<{ left: number, top: number } | null>(null);
     const ref = useRef<HTMLDivElement>(null)
     const handleOpenSelect = () => {
         if (isOpen) {
@@ -39,6 +40,12 @@ export function Select<T extends string | number | symbol, >(
                 setIsOpen(false);
             }, 300);
         } else {
+            if (!ref.current) {
+                return;
+            }
+            // Measure the trigger here rather than during render, so the dropdown opens directly below it.
+            const rect = ref.current.getBoundingClientRect();
+            setPosition({left: rect.left, top: rect.top + window.scrollY + ref.current.offsetHeight});
             setIsOpen(true);
             setStartClosingAnimation(false);
         }
@@ -61,7 +68,7 @@ export function Select<T extends string | number | symbol, >(
              }} {...selectedOptionAttributesWithoutClassName}>
             {selectedOption.toString()}
         </div>
-        {isOpen && ref.current ? createPortal(<>
+        {isOpen && position ? createPortal(<>
                 <div className={`${styles.Backdrop} ${backdropClassName}`}
                      onClick={handleOpenSelect}
                      role={backdropRole}
@@ -71,8 +78,7 @@ export function Select<T extends string | number | symbol, >(
                          opacity,
                          transform,
                          ...style,
-                         left: ref.current.getBoundingClientRect().left,
-                         top: ref.current.getBoundingClientRect().top + window.scrollY + ref.current.offsetHeight
+                         ...position
                 }}
                      {...selectAttributesWithoutClassName}>
                     {
