@@ -59,14 +59,33 @@ describe('Select', () => {
     expect(onClick).toHaveBeenCalledWith(2)
   })
 
-  it('positions the dropdown directly below the trigger', () => {
+  function openWithTriggerAt(rect: { left: number, top: number, bottom: number }) {
     render(<Select options={['a', 'b']} selectedOption="a" onClick={() => {}} />)
     const trigger = screen.getByRole('button')
-    vi.spyOn(trigger, 'getBoundingClientRect').mockReturnValue({ left: 40, top: 100 } as DOMRect)
-    vi.spyOn(trigger, 'offsetHeight', 'get').mockReturnValue(30)
-
+    vi.spyOn(trigger, 'getBoundingClientRect').mockReturnValue(rect as DOMRect)
     fireEvent.click(trigger)
-    expect(screen.getAllByRole('option')[0].parentElement).toHaveStyle({ left: '40px', top: '130px' })
+    return screen.getAllByRole('option')[0].parentElement
+  }
+
+  it('opens below the trigger, capped to the space below', () => {
+    window.innerHeight = 768
+    const dropdown = openWithTriggerAt({ left: 40, top: 100, bottom: 130 })
+    expect(dropdown).toHaveStyle({ left: '40px', top: '130px', maxHeight: `${768 - 130 - 8}px` })
+  })
+
+  it('opens above the trigger when there is not enough room below', () => {
+    window.innerHeight = 768
+    const dropdown = openWithTriggerAt({ left: 40, top: 700, bottom: 730 })
+    expect(dropdown).toHaveStyle({ bottom: `${768 - 700}px`, maxHeight: `${700 - 8}px` })
+  })
+
+  it('closes when the page scrolls, but not when the list itself scrolls', () => {
+    const dropdown = openWithTriggerAt({ left: 0, top: 0, bottom: 30 })!
+    fireEvent.scroll(dropdown)
+    expect(screen.getAllByRole('option')).toHaveLength(2)
+
+    fireEvent.scroll(window)
+    expect(screen.queryByRole('option')).not.toBeInTheDocument()
   })
 
   it('closes after the animation when the backdrop is clicked', async () => {

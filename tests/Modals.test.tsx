@@ -16,10 +16,20 @@ describe('GenericModalBase', () => {
     const body = screen.getByText('Body')
     expect(container).not.toContainElement(body)
     expect(document.body).toContainElement(body)
-    expect(document.body.style.overflowY).toBe('hidden')
+    expect(document.documentElement.style.overflow).toBe('hidden')
 
     unmount()
-    expect(document.body.style.overflowY).toBe('unset')
+    expect(document.documentElement.style.overflow).toBe('')
+  })
+
+  it('restores the page overflow it found when it closes', () => {
+    document.documentElement.style.overflow = 'scroll'
+    const { rerender } = render(<GenericModalBase isOpen handleClose={() => {}}>Body</GenericModalBase>)
+    expect(document.documentElement.style.overflow).toBe('hidden')
+
+    rerender(<GenericModalBase isOpen={false} handleClose={() => {}}>Body</GenericModalBase>)
+    expect(document.documentElement.style.overflow).toBe('scroll')
+    document.documentElement.style.overflow = ''
   })
 
   it('closes from the close button and the backdrop', async () => {

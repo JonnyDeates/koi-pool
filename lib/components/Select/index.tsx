@@ -1,4 +1,4 @@
-import {useState, type HTMLAttributes, type KeyboardEvent, type FormEvent, useRef} from "react";
+import {useState, type HTMLAttributes, type KeyboardEvent, type FormEvent, useRef, useEffect, type CSSProperties} from "react";
 import styles from "./styles.module.css";
 import {Option, OptionProps} from "./Option";
 import {createPortal} from "react-dom";
@@ -31,8 +31,10 @@ export function Select<T extends string | number | symbol, >(
     }: SelectProps<T>) {
     const [isOpen, setIsOpen] = useState<boolean>(false);
     const [startClosingAnimation, setStartClosingAnimation] = useState<boolean>(false);
-    const [position, setPosition] = useState<{ left: number, top: number } | null>(null);
+    // Viewport (position: fixed) coordinates, so the dropdown never grows the page height.
+    const [position, setPosition] = useState<CSSProperties | null>(null);
     const ref = useRef<HTMLDivElement>(null)
+    const dropdownRef = useRef<HTMLDivElement>(null)
     const handleOpenSelect = () => {
         if (isOpen) {
             setStartClosingAnimation(true);
@@ -43,13 +45,35 @@ export function Select<T extends string | number | symbol, >(
             if (!ref.current) {
                 return;
             }
-            // Measure the trigger here rather than during render, so the dropdown opens directly below it.
+            // Measure the trigger here rather than during render. Open below it, or above when there's
+            // more room there, and cap the height to the available space (the list scrolls instead).
             const rect = ref.current.getBoundingClientRect();
-            setPosition({left: rect.left, top: rect.top + window.scrollY + ref.current.offsetHeight});
+            const gap = 8;
+            const spaceBelow = window.innerHeight - rect.bottom - gap;
+            const spaceAbove = rect.top - gap;
+            const openUpwards = spaceBelow < 240 && spaceAbove > spaceBelow;
+            setPosition(openUpwards
+                ? {left: rect.left, top: 'auto', bottom: window.innerHeight - rect.top, maxHeight: spaceAbove, transformOrigin: 'bottom'}
+                : {left: rect.left, top: rect.bottom, bottom: 'auto', maxHeight: spaceBelow, transformOrigin: 'top'});
             setIsOpen(true);
             setStartClosingAnimation(false);
         }
     };
+
+    // A fixed dropdown would detach from its trigger if the page moved, so close it on scroll/resize.
+    useEffect(() => {
+        if (!isOpen) return;
+        const close = (event: Event) => {
+            if (event.type === 'scroll' && event.target instanceof Node && dropdownRef.current?.contains(event.target)) return;
+            setIsOpen(false);
+        };
+        window.addEventListener('scroll', close, true);
+        window.addEventListener('resize', close);
+        return () => {
+            window.removeEventListener('scroll', close, true);
+            window.removeEventListener('resize', close);
+        };
+    }, [isOpen]);
 
     const opacity = startClosingAnimation ? 0 : 1;
     const transform = startClosingAnimation ? 'scale(0.9,0.3)' : 'none';
@@ -73,7 +97,7 @@ export function Select<T extends string | number | symbol, >(
                      onClick={handleOpenSelect}
                      role={backdropRole}
                      {...backdropAttributesWithoutClassName}/>
-                <div className={`${styles.Select} ${className}`}
+                <div className={`${styles.Select} ${className}`} ref={dropdownRef}
                      style={{
                          opacity,
                          transform,

@@ -26,9 +26,10 @@
 
 .Select {
     display: block;
-    overflow: hidden;
-    position: absolute;
-    top: 48px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    position: fixed;
     width: 100%;
     max-width: 200px;
     background-color: #fff;

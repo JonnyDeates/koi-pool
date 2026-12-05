@@ -18,18 +18,16 @@ export function GenericModalBase({
                                  }: GenericModalBaseProps) {
 
 
+    // Lock page scrolling while open. This is done on <html> without shrinking <body>: setting
+    // body max-height to 100vh exposed the white canvas below it when the page was scrolled.
     useEffect(() => {
-        if (isOpen) {
-            document.body.style.maxHeight = '100vh';
-            document.body.style.overflowY = 'hidden';
-        } else {
-            document.body.style.maxHeight = "unset";
-            document.body.style.overflowY = 'unset';
-        }
+        if (!isOpen) return;
+        const root = document.documentElement;
+        const previousOverflow = root.style.overflow;
+        root.style.overflow = 'hidden';
         return () => {
-            document.body.style.maxHeight = "unset";
-            document.body.style.overflowY = 'unset';
-        }
+            root.style.overflow = previousOverflow;
+        };
     }, [isOpen]);
 
     if (!isOpen) {
