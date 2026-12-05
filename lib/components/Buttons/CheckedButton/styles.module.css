@@ -18,3 +18,20 @@
     width: 24px;
     height: 24px;
 }
+/* A CheckedButton with no label is just the checkbox.
+   Doubled class so it outranks the variant's .accept.active / :hover backgrounds regardless of CSS order. */
+.CheckButton.IconOnly.IconOnly,
+.CheckButton.IconOnly.IconOnly:hover,
+.CheckButton.IconOnly.IconOnly:active {
+    width: auto;
+    padding: 0;
+    margin: 0;
+    background-color: transparent;
+    box-shadow: none;
+}
+.CheckButton.IconOnly .Checkbox {
+    margin-right: 0;
+}
+.CheckButton.IconOnly:hover .Checkbox {
+    background-color: #F3F3F3;
+}
