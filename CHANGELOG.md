@@ -1,5 +1,15 @@
 ### Changelog All notable changes to this project will be documented in this file.
 
+### [v0.0.47](https://github.com/JonnyDeates/koi-pool/compare/v0.0.46...v0.0.47)  - (5 December 2026)
+
+#### Fixes
+
+- fix: marks react-dom as external so it is no longer bundled into dist. [`0a2b38d`](https://github.com/JonnyDeates/koi-pool/commit/0a2b38d18b58af173641f1881828952e1d84a10c)
+
+#### Chores
+
+- chore: updates dependencies, adds ESLint and Vitest test suite. [`a193371`](https://github.com/JonnyDeates/koi-pool/commit/a1933712df40afc7c4ba7a1794ff18422fc1de96)
+
 ### [v0.0.46](https://github.com/JonnyDeates/koi-pool/compare/v0.0.44...v0.0.46)  - (5 December 2026)
 
 #### Fixes
