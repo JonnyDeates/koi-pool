@@ -301,5 +301,6 @@ function App() {
 | `useKoiTheme(theme, dark)` | Applies a theme to the page and returns its `Palette` |
 | `paletteFor(theme, dark)`, `paletteVars(palette)` | The palette, and as `--koi-*` CSS variables |
 | `THEME_SPECS` | Each variety's blurb, koi colours and harmony |
+| `DarkModeSwitch` | A sun / moon switch for dark mode, tinted by the theme |
 | `ThemePicker` | Cards for every theme (6 / 4 / 3 / 2 across), with optional live preview |
 | `koiFishForTheme(theme)` | Fish colours for a `KoiPond` stocked with that koi |

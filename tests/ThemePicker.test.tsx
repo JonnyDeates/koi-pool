@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, renderHook, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { KoiTheme, koiFishForTheme, paletteFor, randomTheme, THEME_SPECS, ThemePicker, THEMES, toTheme, useKoiTheme } from '../lib/main'
+import { DarkModeSwitch, KoiTheme, koiFishForTheme, paletteFor, randomTheme, THEME_SPECS, ThemePicker, THEMES, toTheme, useKoiTheme } from '../lib/main'
 
 describe('theme names', () => {
   it('maps stored values to current themes', () => {
@@ -59,5 +59,18 @@ describe('ThemePicker', () => {
 
     fireEvent.keyDown(screen.getByRole('radio', { name: /^Kohaku/ }), { key: 'ArrowRight' })
     expect(screen.getByRole('radio', { name: /^Sanke/ })).toHaveAttribute('aria-checked', 'true')
+  })
+})
+
+describe('DarkModeSwitch', () => {
+  it('is a named switch that flips dark mode', async () => {
+    const onChange = vi.fn()
+    const { rerender } = render(<DarkModeSwitch dark={false} onChange={onChange} />)
+    const toggle = screen.getByRole('switch', { name: 'Dark mode' })
+    expect(toggle).toHaveAttribute('aria-checked', 'false')
+    await userEvent.click(toggle)
+    expect(onChange).toHaveBeenCalledWith(true)
+    rerender(<DarkModeSwitch dark onChange={onChange} label="Night" />)
+    expect(screen.getByRole('switch', { name: 'Night' })).toHaveAttribute('aria-checked', 'true')
   })
 })

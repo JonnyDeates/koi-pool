@@ -75,3 +75,4 @@ export {generatePalette, paletteFor, paletteVars, harmonyHues, type Palette, typ
 export {oklch, hexToOklch, contrast, deltaE, withAlpha, type Vision} from './theme/color'
 export {useKoiTheme, koiFishForTheme} from './theme/useKoiTheme'
 export {ThemePicker, type ThemePickerProps} from './components/Theme/ThemePicker'
+export {DarkModeSwitch, type DarkModeSwitchProps} from './components/Theme/DarkModeSwitch'
