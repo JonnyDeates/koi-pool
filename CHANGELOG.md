@@ -1,5 +1,11 @@
 ### Changelog All notable changes to this project will be documented in this file.
 
+### [v0.0.51](https://github.com/JonnyDeates/koi-pool/compare/v0.0.50...v0.0.51)  - (7 December 2026)
+
+#### Fixes
+
+- fix: centres modal tabs, sizes ThemePicker by its container, lifts the floating label above the input. [`1a70f66`](https://github.com/JonnyDeates/koi-pool/commit/1a70f6643c6009eb85e55379a8fffeceebbe2682)
+
 ### [v0.0.50](https://github.com/JonnyDeates/koi-pool/compare/v0.0.49...v0.0.50)  - (7 December 2026)
 
 ### [v0.0.49](https://github.com/JonnyDeates/koi-pool/compare/v0.0.48...v0.0.49)  - (7 December 2026)
