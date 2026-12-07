@@ -67,3 +67,11 @@ export {KoiPond, type KoiPondProps} from './components/Koi/KoiPond'
 // Hooks
 export {useElementWidth} from './hooks/useElementWidth'
 export {usePrefersReducedMotion} from './hooks/usePrefersReducedMotion'
+
+// Koi themes: the 24 koi varieties, their light / dark palettes, and a picker
+export {THEMES, DEFAULT_THEME, LEGACY_THEMES, isTheme, toTheme, randomTheme, type KoiTheme} from './theme/names'
+export {THEME_SPECS, HARMONIES, type ThemeSpec, type Harmony} from './theme/themes'
+export {generatePalette, paletteFor, paletteVars, harmonyHues, type Palette, type Mode} from './theme/generate'
+export {oklch, hexToOklch, contrast, deltaE, withAlpha, type Vision} from './theme/color'
+export {useKoiTheme, koiFishForTheme} from './theme/useKoiTheme'
+export {ThemePicker, type ThemePickerProps} from './components/Theme/ThemePicker'

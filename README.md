@@ -271,3 +271,35 @@ the content a `position`, and skip it when `usePrefersReducedMotion()` is true.
 ```tsx
 {!reducedMotion && <KoiPond fish={[["#f7f4ef", "#c8102e"], ["#d9a93b", "#f0cf6e"]]} />}
 ```
+
+## Koi themes
+
+The 24 koi themes the koi apps share. Each is a real koi variety; its light and dark palettes are
+built from the fish's colours with a colour-wheel harmony and checked for readable text and
+colour-blind-safe contrast. `useKoiTheme` writes a palette as the `--koi-*` variables every themed
+component reads, so theming an app is one line:
+
+```tsx
+import { useKoiTheme, ThemePicker, KoiPond, koiFishForTheme, THEMES, type KoiTheme } from "koi-pool";
+
+function App() {
+  const [theme, setTheme] = useState<KoiTheme>("Asagi");
+  const [dark, setDark] = useState(false);
+  useKoiTheme(theme, dark); // sets --koi-* on <html>, the page background and color-scheme
+
+  return <>
+    <KoiPond fish={koiFishForTheme(theme)} />
+    <ThemePicker value={theme} onChange={setTheme} dark={dark} />
+  </>;
+}
+```
+
+| Export | What it is |
+|---|---|
+| `THEMES`, `KoiTheme`, `DEFAULT_THEME` | The theme names (`"Asagi"`, `"Kohaku"`, …) |
+| `toTheme`, `isTheme`, `randomTheme` | Read a stored value safely; pick a different random theme |
+| `useKoiTheme(theme, dark)` | Applies a theme to the page and returns its `Palette` |
+| `paletteFor(theme, dark)`, `paletteVars(palette)` | The palette, and as `--koi-*` CSS variables |
+| `THEME_SPECS` | Each variety's blurb, koi colours and harmony |
+| `ThemePicker` | Cards for every theme (6 / 4 / 3 / 2 across), with optional live preview |
+| `koiFishForTheme(theme)` | Fish colours for a `KoiPond` stocked with that koi |

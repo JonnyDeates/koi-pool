@@ -1,0 +1,98 @@
+/* 24 themes: 6, 4, 3 or 2 per row, so the grid always ends on a full row */
+.Grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+@media (min-width: 640px) { .Grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .Grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1360px) { .Grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+/* Each card is drawn in its own theme's palette */
+.Card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.6rem 0.7rem;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background-color: var(--card-page);
+  color: var(--card-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.35), 3px 3px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.Card:hover,
+.Card:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 3px 4px 3px rgba(0, 0, 0, 0.35), 4px 6px 10px rgba(0, 0, 0, 0.25);
+}
+.Card:focus-visible {
+  outline: 2px solid var(--koi-text);
+  outline-offset: 2px;
+}
+.Selected {
+  border-color: var(--card-text);
+}
+.Header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.Name {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.Check {
+  display: inline-grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background-color: var(--card-accent);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.Blurb {
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--card-muted);
+  min-height: 2.6em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.Swatches {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+.Swatches svg {
+  flex-shrink: 0;
+  filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.25));
+}
+.Roles {
+  display: flex;
+  gap: 2px;
+}
+.Roles span {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+.Harmony {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--card-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .Card { transition: none; }
+}
