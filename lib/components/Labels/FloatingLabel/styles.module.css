@@ -13,8 +13,8 @@
     user-select: none;
     width: fit-content;
     border-radius: 4px 4px 0 0;
-    background-color: var(--koi-surface);
-    transition: transform 0.3s, background-color .3s;
+    background-color: transparent;
+    transition: transform 0.3s, color .3s;
     color: var(--koi-text-muted);
 }
 .FloatingLabelFloat {
@@ -22,5 +22,7 @@
     top: 0;
     padding: 0 4px;
     height: fit-content;
-    transform: scale(0.75) translate(12px, -12px) ;
+    transform: scale(0.8) translate(0, calc(-100% - 2px));
+    color: var(--koi-text);
+    font-weight: 600;
 }

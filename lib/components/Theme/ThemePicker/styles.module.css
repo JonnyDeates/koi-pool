@@ -1,13 +1,16 @@
-/* 24 themes: 6, 4, 3 or 2 per row, so the grid always ends on a full row */
+/* 24 themes: 6, 4, 3 or 2 per row, so the grid always ends on a full row. Sized by the space the
+   picker has (a container query), so it fits a modal or a sidebar as well as a full page. */
+.Picker {
+  container-type: inline-size;
+}
 .Grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.6rem;
 }
-@media (min-width: 640px) { .Grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 960px) { .Grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (min-width: 1360px) { .Grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-
+@container (min-width: 520px) { .Grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (min-width: 700px) { .Grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container (min-width: 1040px) { .Grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 /* Each card is drawn in its own theme's palette */
 .Card {
   display: flex;
@@ -77,6 +80,8 @@
   filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.25));
 }
 .Roles {
+  min-width: 0;
+  overflow: hidden;
   display: flex;
   gap: 2px;
 }

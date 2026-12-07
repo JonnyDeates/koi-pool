@@ -16,6 +16,8 @@
     border-right: 1.5px solid var(--koi-border-soft);
 }
 .ModalTabs > h1 {
+    flex: 1;
+    text-align: center;
     margin: 0;
     padding: 1rem 0;
     cursor: pointer;

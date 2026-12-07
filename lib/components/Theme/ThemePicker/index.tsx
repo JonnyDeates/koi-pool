@@ -25,7 +25,7 @@ export type ThemePickerProps = {
 /**
  * The koi themes as cards, each drawn in its own palette with its koi, a few of its colours and its
  * colour-wheel harmony. A radio group: click or arrow keys choose; hover or focus can preview.
- * The grid is 6 / 4 / 3 / 2 across, so all 24 themes always end on a full row.
+ * The grid is 6 / 4 / 3 / 2 across by the width it has, so all 24 themes always end on a full row.
  */
 export function ThemePicker({ value, onChange, dark = false, onPreview, label = 'Theme', className = '' }: ThemePickerProps) {
   useEffect(() => () => onPreview?.(null), [onPreview]) // never leave a preview behind
@@ -43,8 +43,8 @@ export function ThemePicker({ value, onChange, dark = false, onPreview, label = 
     (event.currentTarget.parentElement?.children[next] as HTMLElement | undefined)?.focus()
   }
 
-  return <div className={`${styles.Grid} ${className}`} role="radiogroup" aria-label={label}
-              onMouseLeave={() => onPreview?.(null)}>
+  return <div className={`${styles.Picker} ${className}`}>
+    <div className={styles.Grid} role="radiogroup" aria-label={label} onMouseLeave={() => onPreview?.(null)}>
     {THEMES.map((theme, index) => {
       const spec = THEME_SPECS[theme]
       const p = paletteFor(theme, dark)
@@ -68,5 +68,6 @@ export function ThemePicker({ value, onChange, dark = false, onPreview, label = 
         <span className={styles.Harmony}>{HARMONY_LABELS[spec.harmony]}</span>
       </button>
     })}
+    </div>
   </div>
 }
