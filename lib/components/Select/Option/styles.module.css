@@ -1,22 +1,24 @@
-.SelectedOption {
-    padding: 10px;
-    border: none;
-    cursor: pointer;
-}
+/* Themed with the --koi-* colour variables (defaults in styles/tokens.css) */
 .Option {
     display: flex;
     padding: 10px;
     font-size: 1rem;
+    color: var(--koi-text);
     cursor: pointer;
 }
-
 .Option:nth-child(even) {
-    background-color: #f3f3f3;
+    background-color: var(--koi-stripe);
 }
-
 .Option:hover {
-    background-color: #d3d3d3;
+    background-color: var(--koi-control-hover);
 }
-.Option.active {
-   background-color: #777777;
+.Option.active,
+.Option.active:hover {
+    background-color: var(--koi-accent);
+    color: var(--koi-on-accent);
+    font-weight: 600;
+}
+.Option:focus-visible {
+    outline: 3px solid var(--koi-text);
+    outline-offset: -3px;
 }

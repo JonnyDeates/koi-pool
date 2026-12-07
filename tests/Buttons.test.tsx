@@ -36,15 +36,24 @@ describe('Button', () => {
 })
 
 describe('CheckedButton', () => {
-  it('shows the unchecked image when inactive', () => {
+  it('shows the unchecked icon when inactive', () => {
     render(<CheckedButton>Option</CheckedButton>)
-    expect(screen.getByAltText('Unchecked')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Unchecked' })).toBeInTheDocument()
+    expect(screen.getByRole('button')).not.toHaveClass('Checked')
   })
 
-  it('shows the checked image when active', () => {
+  it('shows the checked icon when active', () => {
     render(<CheckedButton isActive>Option</CheckedButton>)
-    expect(screen.getByAltText('Checked')).toBeInTheDocument()
-    expect(screen.getByRole('button')).toHaveClass('active')
+    expect(screen.getByRole('img', { name: 'Checked' })).toBeInTheDocument()
+    expect(screen.getByRole('button')).toHaveClass('active', 'Checked')
+  })
+
+  it('draws the icon inline in the text colour, so it follows the theme', () => {
+    render(<CheckedButton isActive />)
+    const icon = screen.getByRole('img', { name: 'Checked' })
+    expect(icon.tagName.toLowerCase()).toBe('svg')
+    expect(icon.querySelector('path')).toHaveAttribute('fill', 'currentColor')
+    expect(icon.parentElement).toHaveClass('Checkbox', 'CheckboxChecked')
   })
 
   it('uses the icon-only layout when there is no label', () => {

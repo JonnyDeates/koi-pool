@@ -1,28 +1,58 @@
+/*
+ * Themed with the --koi-* colour variables (defaults in styles/tokens.css).
+ * Selectors repeat .CheckButton to outrank the shared Button variants (.accept.active, :hover…)
+ * whatever order the stylesheets load in.
+ */
 .CheckButton {
     display: flex;
     align-items: center;
 }
+.CheckButton.CheckButton.CheckButton {
+    background-color: var(--koi-control);
+    color: var(--koi-text);
+    box-shadow: none;
+}
+.CheckButton.CheckButton.CheckButton:hover {
+    background-color: var(--koi-control-hover);
+}
+.CheckButton.CheckButton.CheckButton.Checked {
+    background-color: var(--koi-add);
+}
+.CheckButton:focus-visible {
+    outline: 3px solid var(--koi-text);
+    outline-offset: 2px;
+}
+
+/* The box */
 .Checkbox {
-    padding: 4px 4px 2px 4px;
-    box-shadow: 0 1px 2px 2px #00000017;
+    display: inline-grid;
+    place-items: center;
+    padding: 4px;
     margin-right: 8px;
     cursor: pointer;
-    background-color: #fff;
-    border-radius: 4px;
-    border: 0;
+    color: var(--koi-text);
+    background-color: var(--koi-input);
+    border: 1px solid var(--koi-border);
+    border-radius: 6px;
     transition: background-color .12s;
     height: fit-content;
     width: fit-content;
 }
-.CheckboxImage{
+.CheckboxChecked {
+    background-color: var(--koi-add);
+    border-color: var(--koi-add);
+}
+.CheckboxImage {
+    display: block;
     width: 24px;
     height: 24px;
 }
-/* A CheckedButton with no label is just the checkbox.
-   Doubled class so it outranks the variant's .accept.active / :hover backgrounds regardless of CSS order. */
-.CheckButton.IconOnly.IconOnly,
-.CheckButton.IconOnly.IconOnly:hover,
-.CheckButton.IconOnly.IconOnly:active {
+
+/* With no label it's just the box: no button fill in any state */
+.CheckButton.CheckButton.CheckButton.IconOnly,
+.CheckButton.CheckButton.CheckButton.IconOnly:hover,
+.CheckButton.CheckButton.CheckButton.IconOnly:active,
+.CheckButton.CheckButton.CheckButton.IconOnly.Checked {
     width: auto;
     padding: 0;
     margin: 0;
@@ -32,6 +62,10 @@
 .CheckButton.IconOnly .Checkbox {
     margin-right: 0;
 }
-.CheckButton.IconOnly:hover .Checkbox {
-    background-color: #F3F3F3;
+.CheckButton.IconOnly:hover .Checkbox:not(.CheckboxChecked) {
+    background-color: var(--koi-control-hover);
+}
+.CheckButton.CheckButton.CheckButton:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
 }

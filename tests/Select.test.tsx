@@ -35,6 +35,9 @@ describe('Select', () => {
     const options = screen.getAllByRole('option')
     expect(options.map((o) => o.textContent)).toEqual(['koi', 'carp', 'goldfish'])
     expect(screen.getByRole('option', { name: 'carp' })).toHaveAttribute('aria-selected', 'true')
+    // the open list is a listbox, and the chosen option is styled as active
+    expect(screen.getByRole('listbox')).toContainElement(screen.getByRole('option', { name: 'carp' }))
+    expect(screen.getByRole('option', { name: 'carp' })).toHaveClass('active')
   })
 
   it('opens with the Enter key', () => {

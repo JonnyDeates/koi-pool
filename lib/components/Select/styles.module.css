@@ -1,14 +1,16 @@
+/* Themed with the --koi-* colour variables (defaults in styles/tokens.css). Sizes are unchanged. */
 .SelectContainer {
     width: 100%;
     max-width: 200px;
     padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    border: 1px solid var(--koi-border);
+    border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     height: 40px;
     display: block;
     position: relative;
-    background-color: #f9f9f9;
+    background-color: var(--koi-input);
+    color: var(--koi-text);
 }
 .Backdrop {
     position: fixed;
@@ -21,7 +23,19 @@
 .SelectedOption {
     padding: 10px;
     border: none;
+    border-radius: 6px;
+    color: inherit;
     cursor: pointer;
+}
+/* A small caret so it reads as a dropdown */
+.SelectedOption::after {
+    content: "▾";
+    margin-left: 0.4em;
+    opacity: 0.6;
+}
+.SelectedOption:focus-visible {
+    outline: 3px solid var(--koi-text);
+    outline-offset: 2px;
 }
 
 .Select {
@@ -32,13 +46,15 @@
     position: fixed;
     width: 100%;
     max-width: 200px;
-    background-color: #fff;
+    background-color: var(--koi-surface);
+    color: var(--koi-text);
+    border: 1px solid var(--koi-border-soft);
     z-index: 11;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
     transition: opacity 251ms cubic-bezier(0.4, 0, 0.2, 1), transform 167ms cubic-bezier(0.4, 0, 0.2, 1);
     transform-origin: top;
     animation: fadeIn .3s;
-    border-radius: 4px;
+    border-radius: 8px;
 }
 
 @keyframes fadeIn {
@@ -49,7 +65,11 @@
     100% {
         opacity: 1;
         transform: none;
-
-
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .Select {
+        animation: none;
+        transition: none;
     }
 }

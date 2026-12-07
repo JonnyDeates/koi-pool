@@ -97,7 +97,7 @@ export function Select<T extends string | number | symbol, >(
                      onClick={handleOpenSelect}
                      role={backdropRole}
                      {...backdropAttributesWithoutClassName}/>
-                <div className={`${styles.Select} ${className}`} ref={dropdownRef}
+                <div className={`${styles.Select} ${className}`} ref={dropdownRef} role="listbox"
                      style={{
                          opacity,
                          transform,
