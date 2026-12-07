@@ -1,5 +1,11 @@
 ### Changelog All notable changes to this project will be documented in this file.
 
+### [v0.0.49](https://github.com/JonnyDeates/koi-pool/compare/v0.0.48...v0.0.49)  - (7 December 2026)
+
+#### Chores
+
+- chore: removes committed .npmrc containing an npm auth token and ignores it. [`5e554ab`](https://github.com/JonnyDeates/koi-pool/commit/5e554aba408d96a9f1616880fe94e30a04be533f)
+
 ### [v0.0.48](https://github.com/JonnyDeates/koi-pool/compare/v0.0.47...v0.0.48)  - (5 December 2026)
 
 #### Fixes
