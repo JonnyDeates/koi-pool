@@ -76,3 +76,4 @@ export {oklch, hexToOklch, contrast, deltaE, withAlpha, type Vision} from './the
 export {useKoiTheme, koiFishForTheme} from './theme/useKoiTheme'
 export {ThemePicker, type ThemePickerProps} from './components/Theme/ThemePicker'
 export {DarkModeSwitch, type DarkModeSwitchProps} from './components/Theme/DarkModeSwitch'
+export {SettingsIcon, GEAR_PATH, GEAR_ICON_MARKUP, type SettingsIconProps} from './components/Icons/SettingsIcon'

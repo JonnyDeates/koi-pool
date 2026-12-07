@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, renderHook, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { DarkModeSwitch, KoiTheme, koiFishForTheme, paletteFor, randomTheme, THEME_SPECS, ThemePicker, THEMES, toTheme, useKoiTheme } from '../lib/main'
+import { DarkModeSwitch, KoiTheme, SettingsIcon, koiFishForTheme, paletteFor, randomTheme, THEME_SPECS, ThemePicker, THEMES, toTheme, useKoiTheme } from '../lib/main'
 
 describe('theme names', () => {
   it('maps stored values to current themes', () => {
@@ -72,5 +72,17 @@ describe('DarkModeSwitch', () => {
     expect(onChange).toHaveBeenCalledWith(true)
     rerender(<DarkModeSwitch dark onChange={onChange} label="Night" />)
     expect(screen.getByRole('switch', { name: 'Night' })).toHaveAttribute('aria-checked', 'true')
+  })
+})
+
+describe('SettingsIcon', () => {
+  it('is decorative unless given a title, and draws in the text colour', () => {
+    const { container, rerender } = render(<SettingsIcon size={24} />)
+    const svg = container.querySelector('svg')!
+    expect(svg).toHaveAttribute('aria-hidden', 'true')
+    expect(svg).toHaveAttribute('stroke', 'currentColor')
+    expect(svg).toHaveAttribute('width', '24')
+    rerender(<SettingsIcon title="Settings" />)
+    expect(screen.getByRole('img', { name: 'Settings' })).toBeInTheDocument()
   })
 })
