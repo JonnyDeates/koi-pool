@@ -7,7 +7,7 @@
 
 .ModalHeader {
     text-align: center;
-    color: #000;
+    color: var(--koi-text);
     margin: 0;
 }
 
@@ -20,5 +20,5 @@
     justify-content: space-between;
     width: 100%;
     max-height: fit-content;
-    border-top: 1.5px solid #00000034;
+    border-top: 1.5px solid var(--koi-border-soft);
 }

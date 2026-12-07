@@ -2,8 +2,9 @@
     padding: 6px;
     margin: 8px;
     cursor: pointer;
-    background-color: #fff;
-    box-shadow: 0 2px 4px 4px rgba(0, 0, 0, .09);
+    background-color: var(--koi-surface);
+    color: var(--koi-text);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .12);
     border-radius: 4px;
     border: 0;
     transition: background-color .12s;

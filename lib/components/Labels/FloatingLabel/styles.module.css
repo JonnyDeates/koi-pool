@@ -13,9 +13,9 @@
     user-select: none;
     width: fit-content;
     border-radius: 4px 4px 0 0;
-    background-color: #ffffff;
+    background-color: var(--koi-surface);
     transition: transform 0.3s, background-color .3s;
-    color: #8D8D8D;
+    color: var(--koi-text-muted);
 }
 .FloatingLabelFloat {
     left: 0;

@@ -15,7 +15,8 @@
     top: 25%;
     left: 50%;
     transform: translate(-50%, -25%);
-    background-color: white;
+    background-color: var(--koi-surface);
+    color: var(--koi-text);
     overflow-y: auto;
     margin-top: 1rem;
     border-radius: 16px;

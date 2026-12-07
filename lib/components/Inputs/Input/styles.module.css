@@ -2,14 +2,16 @@
     font-size: large;
     border-radius: 8px;
     padding: 16px;
+    background-color: var(--koi-input);
+    color: var(--koi-text);
 }
 .InputError {
      border: red 2px solid !important;
-     background-color: #EFB1A2;
+     background-color: color-mix(in oklab, var(--koi-danger) 35%, var(--koi-surface));
  }
 .Input:not([type="range"]) {
-    box-shadow: 2px 2px 4px 4px #00000017;
-    border: 1px none;
+    box-shadow: none;
+    border: 1px solid var(--koi-border);
 }
 .InputWrapper {
     display: block;
@@ -17,5 +19,5 @@
 }
 .Error {
     position: relative;
-    color: red;
+    color: var(--koi-bad);
 }

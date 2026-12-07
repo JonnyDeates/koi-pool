@@ -35,15 +35,15 @@
 }
 .First .Background {
     transform: rotate(240deg) skewY(30deg);
-    background: #fff;
+    background: var(--koi-surface);
 }
 .Second .Background {
     transform: rotate(0deg) skewY(30deg);
-    background: #00000033;
+    background: var(--koi-control);
 }
 .Third .Background {
     transform: rotate(120deg) skewY(30deg);
-    background: #00000055;
+    background: var(--koi-control-hover);
 }
 .Background:active, .Content:active ~ .Background {
     box-shadow: 1px 1px 4px 2px #00000034 inset;

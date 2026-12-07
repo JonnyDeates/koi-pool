@@ -8,18 +8,17 @@
     font-weight: bolder;
     cursor: pointer;
     transition: background-color .12s;
-    color: #00000068;
+    color: var(--koi-text-muted);
     position: absolute;
     top: 16px;
     right: 16px;
 }
 
 .CloseButton:hover {
-    background-color: #EFB1A2;
-    box-shadow: 3px 4px 5px 2px hsla(0, 0%, 100%, .1), 1px 2px 2px 1px hsla(0, 0%, 78.4%, .3);
-    color: #00000099;
+    background-color: color-mix(in oklab, var(--koi-danger) 60%, var(--koi-surface));
+    color: var(--koi-text);
 }
 .CloseButton:active {
-    background-color: #E88D76;
-    box-shadow: 1px 1px 4px 2px #00000034 inset;
+    background-color: var(--koi-danger);
+    box-shadow: 1px 1px 4px 2px rgba(0, 0, 0, .2) inset;
 }
