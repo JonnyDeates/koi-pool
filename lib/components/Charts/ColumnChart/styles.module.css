@@ -1,0 +1,35 @@
+.ColumnChart {
+  position: relative;
+  color: var(--koi-text);
+}
+.Legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  list-style: none;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  font-size: 0.85rem;
+  color: var(--koi-text-muted);
+}
+.Legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.Group {
+  outline: none;
+}
+.Interactive {
+  cursor: pointer;
+}
+.Group:hover path {
+  filter: brightness(1.15);
+}
+.Group:focus-visible rect {
+  stroke: var(--koi-text);
+  stroke-width: 2px;
+}
+.Dimmed path {
+  opacity: 0.35;
+}

@@ -1,0 +1,34 @@
+.Ring {
+  position: relative;
+  width: min(260px, 66vw);
+  aspect-ratio: 1;
+  color: var(--koi-text);
+}
+.Ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.Track {
+  fill: none;
+  stroke: var(--koi-stripe);
+  stroke-width: 10;
+}
+.Progress {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.3s linear;
+}
+.Center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .Progress { transition: none; }
+}

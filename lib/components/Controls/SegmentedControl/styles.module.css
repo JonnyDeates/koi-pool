@@ -1,0 +1,39 @@
+.SegmentedControl {
+  display: grid;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background-color: var(--koi-control);
+}
+.Segment {
+  padding: 0.6rem 0.5rem;
+  border: none;
+  border-radius: 9px;
+  background: none;
+  color: var(--koi-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.Segment:hover {
+  background-color: var(--koi-control-hover);
+}
+.Selected,
+.Selected:hover {
+  background-color: var(--koi-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+.Segment:focus-visible {
+  outline: 3px solid var(--koi-text);
+  outline-offset: 2px;
+}
+.Small {
+  display: inline-grid;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+}
+.Small .Segment {
+  padding: 0.3rem 0.8rem;
+  border-radius: 8px;
+}

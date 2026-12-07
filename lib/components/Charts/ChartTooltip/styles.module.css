@@ -1,0 +1,28 @@
+.Tooltip {
+  position: absolute;
+  z-index: 30;
+  transform: translate(-50%, -100%);
+  min-width: 8rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  background-color: var(--koi-text);
+  color: var(--koi-surface);
+  font-size: 0.85rem;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+}
+.Title {
+  margin-bottom: 0.25rem;
+  font-weight: bold;
+}
+.Row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.Key {
+  width: 12px;
+  height: 3px;
+  border-radius: 2px;
+}

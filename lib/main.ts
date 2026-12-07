@@ -30,3 +30,40 @@ export {Option} from './components/Select/Option'
 // Types
 export {type VariantsType} from './types/VariantsType'
 
+
+// --- Themed components: they read the --koi-* colour variables (defaults in styles/tokens.css)
+import './styles/tokens.css';
+
+// Controls
+export {Switch, type SwitchProps} from './components/Controls/Switch'
+export {InlineEdit, type InlineEditProps} from './components/Controls/InlineEdit'
+export {SegmentedControl, type SegmentedControlProps, type SegmentedOption} from './components/Controls/SegmentedControl'
+export {Tabs, tabId, tabPanelId, type TabsProps, type TabItem} from './components/Controls/Tabs'
+export {Chip, type ChipProps} from './components/Controls/Chip'
+export {SearchInput, type SearchInputProps} from './components/Controls/SearchInput'
+export {SortButton, type SortButtonProps, type SortDirection} from './components/Controls/SortButton'
+
+// Tables
+export {DataTable, type DataTableProps, type DataTableColumn, type DataTableSort, type DataTableServer} from './components/Tables/DataTable'
+export {Pagination, type PaginationProps} from './components/Tables/Pagination'
+
+// Charts
+export {ChartTooltip, tooltipAt, type TooltipRow, type TooltipState} from './components/Charts/ChartTooltip'
+export {DonutChart, type DonutChartProps, type DonutSlice} from './components/Charts/DonutChart'
+export {ColumnChart, type ColumnChartProps, type ColumnGroup, type ColumnSeries} from './components/Charts/ColumnChart'
+export {CalendarHeatmap, type CalendarHeatmapProps, type HeatmapDay} from './components/Charts/CalendarHeatmap'
+export {ProgressRing, type ProgressRingProps} from './components/Charts/ProgressRing'
+export {SegmentedBar, type SegmentedBarProps, type BarSegment} from './components/Charts/SegmentedBar'
+export {ProgressBar, type ProgressBarProps} from './components/Charts/ProgressBar'
+export {niceTicks, percentOf} from './components/Charts/format'
+
+// Dialog
+export {Dialog, type DialogProps} from './components/Modals/Dialog'
+
+// Koi
+export {KoiFish, type KoiFishProps} from './components/Koi/KoiFish'
+export {KoiPond, type KoiPondProps} from './components/Koi/KoiPond'
+
+// Hooks
+export {useElementWidth} from './hooks/useElementWidth'
+export {usePrefersReducedMotion} from './hooks/usePrefersReducedMotion'

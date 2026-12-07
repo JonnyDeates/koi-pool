@@ -1,0 +1,41 @@
+.InlineEdit {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 1;
+  min-width: 0;
+}
+.InlineEdit input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--koi-border);
+  border-radius: 8px;
+  background-color: var(--koi-input);
+  color: var(--koi-text);
+  font: inherit;
+}
+.InlineEdit input::placeholder {
+  color: var(--koi-text-muted);
+}
+.InlineEdit button {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--koi-accent);
+  color: var(--koi-on-accent);
+  cursor: pointer;
+}
+.InlineEdit button:hover {
+  background-color: var(--koi-accent-hover);
+}
+.InlineEdit input:focus-visible,
+.InlineEdit button:focus-visible {
+  outline: 3px solid var(--koi-text);
+  outline-offset: 1px;
+}

@@ -1,0 +1,63 @@
+.DataTable {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: var(--koi-text);
+  text-align: left;
+}
+.DataTable[aria-busy="true"] .Scroll {
+  opacity: 0.6;
+}
+.Toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem 0.75rem;
+}
+.Search {
+  flex: 1 1 220px;
+}
+.Scroll {
+  overflow-x: auto;
+  border-radius: 8px;
+}
+.Scroll:focus-visible {
+  outline: 3px solid var(--koi-text);
+  outline-offset: 2px;
+}
+.Scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.Scroll th,
+.Scroll td {
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+.Scroll thead th {
+  padding: 0.3rem 0.15rem;
+  border-bottom: 2px solid var(--koi-border);
+}
+.Scroll tbody tr:nth-child(odd) {
+  background-color: var(--koi-stripe);
+}
+.HeaderLabel {
+  display: inline-block;
+  padding: 0.35rem 0.65rem;
+  font-weight: bold;
+}
+.Numeric {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.Empty {
+  text-align: center !important;
+  padding: 1.25rem !important;
+  opacity: 0.8;
+}
+.FooterNote {
+  font-weight: normal;
+}

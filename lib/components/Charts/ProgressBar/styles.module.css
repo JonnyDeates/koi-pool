@@ -1,0 +1,21 @@
+.Bar {
+  height: 10px;
+  border-radius: 5px;
+  background-color: var(--koi-stripe);
+  overflow: hidden;
+}
+.Bar > div {
+  height: 100%;
+  border-radius: 5px;
+  background-color: var(--koi-accent);
+  transition: width 0.3s;
+}
+.good > div {
+  background-color: var(--koi-add);
+}
+.over > div {
+  background-color: var(--koi-bad);
+}
+@media (prefers-reduced-motion: reduce) {
+  .Bar > div { transition: none; }
+}

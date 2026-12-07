@@ -1,0 +1,35 @@
+.Bar {
+  list-style: none;
+  display: flex;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  height: 14px;
+}
+.Segment {
+  min-width: 4px;
+  display: flex;
+  border-radius: 3px;
+}
+.Segment > button,
+.Segment > span {
+  flex: 1;
+  padding: 0;
+  border: none;
+  border-radius: 3px;
+  background: none;
+  cursor: pointer;
+}
+.Segment > span {
+  cursor: default;
+}
+.Segment > button:focus-visible {
+  outline: 3px solid var(--koi-text);
+  outline-offset: 2px;
+}
+.Past {
+  opacity: 0.35;
+}
+.Current {
+  box-shadow: 0 0 0 2px var(--koi-surface), 0 0 0 4px var(--koi-text);
+}

@@ -1,0 +1,26 @@
+.Chip {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--koi-border);
+  border-radius: 999px;
+  background-color: var(--koi-control);
+  color: var(--koi-text);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.Chip:hover:not(:disabled) {
+  background-color: var(--koi-control-hover);
+}
+.Selected,
+.Selected:hover:not(:disabled) {
+  background-color: var(--koi-text);
+  color: var(--koi-surface);
+}
+.Chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.Chip:focus-visible {
+  outline: 3px solid var(--koi-text);
+  outline-offset: 2px;
+}

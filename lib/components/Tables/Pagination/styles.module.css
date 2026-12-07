@@ -1,0 +1,70 @@
+.Pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  color: var(--koi-text);
+}
+.Summary {
+  margin: 0;
+  font-weight: bold;
+}
+.PageSize {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+.Pager {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+.Pager button {
+  padding: 0.35rem 0.6rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+.Pager button:hover:not(:disabled) {
+  background-color: var(--koi-stripe);
+}
+.Pager button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.PageNumber {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.Pagination select,
+.PageNumber input {
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--koi-border);
+  border-radius: 6px;
+  background-color: var(--koi-input);
+  color: inherit;
+  font: inherit;
+}
+.PageNumber input {
+  width: 4rem;
+  text-align: center;
+}
+.Pagination button:focus-visible,
+.Pagination input:focus-visible,
+.Pagination select:focus-visible {
+  outline: 3px solid var(--koi-text);
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  .Pagination { justify-content: center; }
+  .PageSize { margin-left: 0; }
+}

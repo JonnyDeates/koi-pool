@@ -1,0 +1,35 @@
+/* A fixed layer behind the page; with no z-index it paints under later, positioned content */
+.Pond {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.Fish {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: center;
+  will-change: transform;
+  opacity: 0.9;
+}
+.Fish svg {
+  display: block;
+  filter: drop-shadow(0 8px 6px rgba(0, 0, 0, 0.18));
+}
+/* A slow side-to-side sway, pivoting near the head so the tail swings */
+.Sway {
+  animation: koiPoolSway 1.6s ease-in-out infinite alternate;
+  transform-origin: 85% 50%;
+}
+@keyframes koiPoolSway {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
+}
+/* Small screens often have see-through cards; keep the fish faint behind text */
+@media (max-width: 768px) {
+  .Fish { opacity: 0.3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .Sway { animation: none; }
+}

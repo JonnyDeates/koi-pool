@@ -1,0 +1,33 @@
+/*
+ * Default colours for koi-pool's themed components. They read the same --koi-* custom properties
+ * the koi apps' themes set; these defaults (the Asagi light theme) apply only where nothing else
+ * sets them. :where() has zero specificity, so any app stylesheet or inline style wins.
+ */
+:where(:root) {
+  --koi-page: #94cdee;
+  --koi-surface: #cfe9f9;
+  --koi-surface-alt: #bcddf1;
+  --koi-accent: #e28d4f;
+  --koi-accent-hover: #f2a26a;
+  --koi-on-accent: #162127;
+  --koi-text: #162127;
+  --koi-text-muted: #434f57;
+  --koi-control: #1621271f;
+  --koi-control-hover: #16212733;
+  --koi-input: #ffffff99;
+  --koi-stripe: #16212712;
+  --koi-border: #1621274d;
+  --koi-border-soft: #16212726;
+  --koi-good: #006e30;
+  --koi-warning: #865400;
+  --koi-bad: #a92321;
+  --koi-add: #52db9c;
+  --koi-danger: #f28881;
+  --koi-categories-1: #b08505;
+  --koi-categories-2: #a2ce72;
+  --koi-categories-3: #00a388;
+  --koi-categories-4: #40d1f7;
+  --koi-categories-5: #6589db;
+  --koi-categories-6: #d7a6fc;
+  --koi-shadow: 2px 2px 2px rgba(0, 0, 0, 0.6), 4px 4px 8px rgba(0, 0, 0, 0.3);
+}

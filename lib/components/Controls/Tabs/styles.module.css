@@ -1,0 +1,28 @@
+.Tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border-bottom: 2px solid var(--koi-border-soft);
+}
+.Tab {
+  padding: 0.55rem 0.9rem;
+  margin-bottom: -2px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--koi-text-muted);
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+.Tab:hover {
+  color: var(--koi-text);
+}
+.Selected {
+  color: var(--koi-text);
+  border-bottom-color: var(--koi-accent);
+}
+.Tab:focus-visible {
+  outline: 3px solid var(--koi-text);
+  outline-offset: 2px;
+}

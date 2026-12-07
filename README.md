@@ -180,3 +180,94 @@ import { Button } from 'koi-pool';
 
 <Button variants="cancel">Cancel</Button>
 ```
+## Themed components
+
+These components take their colours from CSS custom properties, the same `--koi-*` variables the
+koi apps' themes set. koi-pool ships default values (the Asagi light theme) in a zero-specificity
+`:where(:root)` rule, so they look right out of the box and **any value your app sets wins**:
+
+```css
+:root {
+  --koi-surface: #ffffff;   /* cards, dialogs */
+  --koi-text: #162127;      /* text and icons */
+  --koi-text-muted: #434f57;
+  --koi-accent: #e28d4f;    /* primary buttons, selected states, chart highlight */
+  --koi-accent-hover: #f2a26a;
+  --koi-on-accent: #162127; /* text on the accent */
+  --koi-control: #1621271f; /* subtle fills: tracks, chips, hover */
+  --koi-control-hover: #16212733;
+  --koi-input: #ffffff99;   /* input backgrounds */
+  --koi-stripe: #16212712;  /* table stripes, empty chart cells */
+  --koi-border: #1621274d;
+  --koi-border-soft: #16212726;
+  --koi-good: #006e30;      /* status text */
+  --koi-bad: #a92321;
+  --koi-add: #52db9c;
+}
+```
+
+Set them on `:root`, or on any element to theme just that part of the page (dark mode, a preview…).
+
+### Controls
+
+| Component | What it is |
+|---|---|
+| `Switch` | On/off switch (`role="switch"`), with an optional visible label |
+| `InlineEdit` | Text field with a save button for renaming in place; Enter saves |
+| `SegmentedControl` | One of a few options as segments (radio group, arrow keys) |
+| `Tabs` | Underlined tab list; label your panel with `tabId` / `tabPanelId` |
+| `Chip` | Small pressable pill |
+| `SearchInput` | Labelled search box with an icon |
+| `SortButton` | Header / toolbar sort button: ↕ idle, ▲ ▼ when active |
+
+```tsx
+<Switch checked={on} onChange={setOn} ariaLabel="Swimming koi" />
+<SegmentedControl label="View" value={view} onChange={setView}
+                  options={[{ value: "bars", label: "Bars" }, { value: "donut", label: "Donut" }]} />
+```
+
+### Tables
+
+`DataTable` has sortable headers (pick a column, pick it again to flip), an optional search box and
+toolbar, and pages. In **client mode** it searches, sorts and pages the rows you give it; pass
+`server` to do those on your server and hand it one page at a time. `Pagination` is also exported
+on its own.
+
+```tsx
+<DataTable rows={items} rowKey={i => i.id} label="Items" searchText={i => i.name}
+           initialSort={{ key: "amount", direction: "desc" }}
+           columns={[
+             { key: "name", header: "Name", cell: i => i.name, sortValue: i => i.name },
+             { key: "amount", header: "Amount", cell: i => money(i.amount), sortValue: i => i.amount, numeric: true }
+           ]} />
+```
+
+### Charts
+
+| Component | What it is |
+|---|---|
+| `DonutChart` | Parts of a whole, with a centre total and a legend; slices can be selectable |
+| `ColumnChart` | Grouped columns (one per series per group), dimming, selection, tooltips |
+| `CalendarHeatmap` | Values per day as a calendar, with the biggest days as buttons |
+| `ProgressRing` | A ring that fills with progress, with any content in the middle |
+| `SegmentedBar` | A sequence as one bar (e.g. timer steps); segments can be buttons |
+| `ProgressBar` | Thin progress bar, with an "over" tone |
+
+Every chart names itself for screen readers and keeps values readable as text (legends, tooltips,
+labels), so nothing depends on colour alone. Colours are any CSS colour, including `var(--…)`.
+
+### Dialog
+
+`Dialog` is an accessible modal: title (optionally screen-reader only), header content such as
+`Tabs`, a scrolling body and a footer. Escape, the ✕ or the backdrop call `onClose`; focus moves in
+on open and back on close.
+
+### Koi
+
+`KoiFish` draws a top-down koi in any variety's colours (`[body, pattern, spots?]`). `KoiPond` sets
+a few of them swimming around the window behind your page: render it before your content, give
+the content a `position`, and skip it when `usePrefersReducedMotion()` is true.
+
+```tsx
+{!reducedMotion && <KoiPond fish={[["#f7f4ef", "#c8102e"], ["#d9a93b", "#f0cf6e"]]} />}
+```

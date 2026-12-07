@@ -1,0 +1,62 @@
+.Calendar {
+  position: relative;
+  color: var(--koi-text);
+}
+.Calendar svg {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+}
+.Tick {
+  fill: var(--koi-text-muted);
+  font-size: 11px;
+}
+.Interactive {
+  cursor: pointer;
+}
+.Day:hover {
+  stroke: var(--koi-text-muted);
+  stroke-width: 1.5px;
+}
+.Selected {
+  stroke: var(--koi-text);
+  stroke-width: 2px;
+}
+.Footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+}
+.Scale {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--koi-text-muted);
+}
+.Scale i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+.Scale span {
+  margin: 0 0.3rem;
+}
+.TopDays {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+}
+.Muted {
+  color: var(--koi-text-muted);
+}
+.TopDay {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background-color: var(--koi-control);
+}
