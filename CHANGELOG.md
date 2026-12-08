@@ -1,5 +1,11 @@
 ### Changelog All notable changes to this project will be documented in this file.
 
+### [v0.0.55](https://github.com/JonnyDeates/koi-pool/compare/v0.0.54...v0.0.55)  - (7 December 2026)
+
+#### Fixes
+
+- fix: FolderTabs used only as a label isn't a navigation landmark; tabs can hold headings. [`5506e17`](https://github.com/JonnyDeates/koi-pool/commit/5506e17d810c78375098ec76a0f08770636be26a)
+
 ### [v0.0.54](https://github.com/JonnyDeates/koi-pool/compare/v0.0.53...v0.0.54)  - (7 December 2026)
 
 ### [v0.0.53](https://github.com/JonnyDeates/koi-pool/compare/v0.0.52...v0.0.53)  - (7 December 2026)
