@@ -123,3 +123,11 @@ describe('FilterMenu', () => {
     expect(screen.queryByRole('checkbox')).toBeNull()
   })
 })
+
+describe('FolderTabs as a label', () => {
+  it('a lone title tab is not a navigation landmark and can hold a heading', () => {
+    render(<FolderTabs label="To-do list" current="todo" tabs={[{ key: 'todo', label: <h2>To-do list</h2> }]} />)
+    expect(screen.queryByRole('navigation')).toBeNull()
+    expect(screen.getByRole('heading', { level: 2, name: 'To-do list' }).parentElement?.tagName).toBe('DIV')
+  })
+})

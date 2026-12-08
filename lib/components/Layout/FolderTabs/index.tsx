@@ -43,10 +43,13 @@ export function FolderTabs({ tabs, current, onSelect, renderLink, label, classNa
       })}
     </div>
   }
-  return <div className={`${styles.Tabs} ${className}`} role="navigation" aria-label={label}>
+  // Links are navigation; tabs that are only labels (e.g. a card's title) are a plain group
+  const isNavigation = tabs.some(tab => tab.href && tab.key !== current)
+  return <div className={`${styles.Tabs} ${className}`} role={isNavigation ? 'navigation' : undefined} aria-label={isNavigation ? label : undefined}>
     {tabs.map(tab => {
       const open = tab.key === current
-      if (open || !tab.href) return <span key={tab.key} className={tabClass(open)} aria-current={open ? 'page' : undefined}>{tab.label}</span>
+      // a div, so a heading can be the label
+      if (open || !tab.href) return <div key={tab.key} className={tabClass(open)} aria-current={open && isNavigation ? 'page' : undefined}>{tab.label}</div>
       return renderLink
         ? <span key={tab.key} className={styles.LinkWrap}>{renderLink(tab, tabClass(false), tab.label)}</span>
         : <a key={tab.key} className={tabClass(false)} href={tab.href}>{tab.label}</a>
