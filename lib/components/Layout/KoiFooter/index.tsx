@@ -48,11 +48,12 @@ export function KoiFooter({ links, copyright, renderLink, label = 'Footer', clas
         </svg>)}
     </div>
     <div className={styles.Content}>
-      <nav className={styles.Links} aria-label={label}>
+      {/* not <nav>: apps often style nav as their sidebar */}
+      <div className={styles.Links} role="navigation" aria-label={label}>
         {links.map(link => <span key={link.href + link.label}>
           {renderLink ? renderLink(link, styles.Link) : <a className={styles.Link} href={link.href}>{link.label}</a>}
         </span>)}
-      </nav>
+      </div>
       <p className={styles.Copyright}>{copyright}</p>
     </div>
   </footer>
