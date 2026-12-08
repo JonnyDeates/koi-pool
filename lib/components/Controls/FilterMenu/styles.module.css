@@ -1,0 +1,45 @@
+.Menu { position: relative; }
+.Button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  max-width: 280px;
+  padding: 0.35rem 0.65rem;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--koi-control);
+  color: var(--koi-text);
+  font: inherit;
+  font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.Button:hover { background-color: var(--koi-control-hover); }
+.Button:focus-visible { outline: 3px solid var(--koi-text); outline-offset: 2px; }
+.Filtered { box-shadow: inset 0 -3px 0 var(--koi-accent); }
+.Popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 11;
+  width: 220px;
+  padding: 4px;
+  border-radius: 10px;
+  background-color: var(--koi-surface);
+  color: var(--koi-text);
+  text-align: left;
+  font-weight: normal;
+  box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.4), 4px 4px 12px rgba(0, 0, 0, 0.3);
+}
+.Option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.Option:hover { background-color: var(--koi-stripe); }
+.Option input { width: 18px; height: 18px; cursor: pointer; accent-color: var(--koi-accent); }

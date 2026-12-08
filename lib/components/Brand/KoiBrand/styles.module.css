@@ -1,0 +1,40 @@
+.Brand {
+  --koi-brand-tile: 56px;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  color: var(--koi-text);
+  text-decoration: none;
+}
+.small { --koi-brand-tile: 40px; gap: 0.6rem; }
+.large { --koi-brand-tile: 66px; gap: 2rem; }
+.Tile {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--koi-brand-tile);
+  height: var(--koi-brand-tile);
+  border-radius: 50%;
+  background-color: var(--koi-surface);
+  box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.25), 3px 3px 8px rgba(0, 0, 0, 0.15);
+}
+.Tile img {
+  width: 72%;
+  height: 72%;
+}
+.Name {
+  margin: 0;
+  font-family: var(--koi-font-title, "Super Sunday", Comfortaa, sans-serif);
+  font-weight: normal;
+  font-size: 2rem;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  color: inherit;
+}
+.small .Name { font-size: 1.4rem; }
+.large .Name { font-size: 2.6rem; }
+a.Brand:focus-visible {
+  outline: 3px solid var(--koi-text);
+  outline-offset: 4px;
+  border-radius: 8px;
+}

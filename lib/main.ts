@@ -78,3 +78,14 @@ export {ThemePicker, type ThemePickerProps} from './components/Theme/ThemePicker
 export {DarkModeSwitch, type DarkModeSwitchProps} from './components/Theme/DarkModeSwitch'
 export {SettingsIcon, GEAR_PATH, GEAR_ICON_MARKUP, type SettingsIconProps} from './components/Icons/SettingsIcon'
 export {KoiFooter, type KoiFooterProps, type KoiFooterLink} from './components/Layout/KoiFooter'
+
+// Shared by the koi apps: icons, brand, folder tabs, legal pages, account and filter controls
+export {Icon, type IconProps} from './components/Icons/Icon'
+export {KOI_ICONS, iconSvg, iconSrc, type KoiIconName} from './components/Icons/Icon/icons'
+export {KoiBrand, type KoiBrandProps} from './components/Brand/KoiBrand'
+export {KOI_LOGOS, KOI_COIN_SVG, KOI_GOAL_KEEPER_SVG, KOI_TIMER_SVG, type KoiLogoName} from './components/Brand/logos'
+export {FolderTabs, FolderCard, type FolderTab, type FolderTabsProps, type FolderCardProps} from './components/Layout/FolderTabs'
+export {LegalDocumentView, LegalDialog, LegalPage, type LegalDocument, type LegalSection, type LegalBlock, type LegalDocumentViewProps, type LegalDialogProps, type LegalPageProps} from './components/Legal'
+export {PasswordToggle, type PasswordToggleProps} from './components/Inputs/PasswordToggle'
+export {DeleteAccountSection, type DeleteAccountSectionProps} from './components/Account/DeleteAccountSection'
+export {FilterMenu, type FilterMenuProps, type FilterOption} from './components/Controls/FilterMenu'

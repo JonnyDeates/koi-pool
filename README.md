@@ -306,3 +306,20 @@ function App() {
 | `DarkModeSwitch` | A sun / moon switch for dark mode, tinted by the theme |
 | `ThemePicker` | Cards for every theme (6 / 4 / 3 / 2 across), with optional live preview |
 | `koiFishForTheme(theme)` | Fish colours for a `KoiPond` stocked with that koi |
+
+## Shared app pieces
+
+Pieces the koi apps (Koi Coin, Koi Goal Keeper, Koi Timer) share, all themed with the `--koi-*` variables.
+
+| Export | What it is |
+|---|---|
+| `Icon`, `KOI_ICONS`, `iconSrc` | The koi icon set (24×24 line drawings in the text colour): `<Icon name="pencil" />` |
+| `KoiBrand`, `KOI_LOGOS` | The logo on a round tile and the app's name in the title font: `<KoiBrand logo="koiTimer" name="Koi Timer" />` |
+| `FolderTabs`, `FolderCard` | Folder tabs on a card's top edge, as switching tabs (`onSelect`) or links (`href` + `renderLink`) |
+| `LegalDocumentView`, `LegalDialog`, `LegalPage` | Terms & Privacy: the document, the Decline / I agree dialog, and a standalone page |
+| `PasswordToggle` | The show / hide password eye |
+| `DeleteAccountSection` | Delete account, confirmed by typing the account's email |
+| `FilterMenu` | A "Filters ▾" popover of checkboxes that names what's filtered |
+
+Titles use `--koi-font-title` (falls back to "Super Sunday", then Comfortaa). koi-pool doesn't ship
+fonts: each app loads its own.

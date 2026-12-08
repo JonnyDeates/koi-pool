@@ -1,0 +1,22 @@
+.Toggle {
+  display: inline-grid;
+  place-items: center;
+  padding: 3px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--koi-text-muted);
+  cursor: pointer;
+  transition: color 0.15s, background-color 0.15s;
+}
+.Toggle:hover, .Shown { color: var(--koi-text); }
+.Toggle:hover { background-color: var(--koi-control); }
+.Toggle:focus-visible { outline: 3px solid var(--koi-text); outline-offset: 2px; }
+/* Hidden: slashed, small pupil. Shown: the slash draws away, the pupil opens. */
+.Slash { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 0.25s ease-out; }
+.Shown .Slash { stroke-dashoffset: 1; }
+.Pupil { transform-origin: 12px 12px; transform: scale(0.65); transition: transform 0.25s ease-out; }
+.Shown .Pupil { transform: scale(1); fill: currentColor; }
+@media (prefers-reduced-motion: reduce) {
+  .Toggle, .Slash, .Pupil { transition: none; }
+}

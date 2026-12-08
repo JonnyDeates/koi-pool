@@ -1,0 +1,35 @@
+.Section {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--koi-border-soft);
+  color: var(--koi-text);
+  text-align: left;
+}
+.Title { margin: 0; font-size: x-large; }
+.Hint { margin: 0.25rem 0 1rem; color: var(--koi-text-muted); font-size: 0.95rem; }
+.Danger, .Secondary {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.Danger { background-color: var(--koi-danger); color: var(--koi-text); }
+.Danger:hover:not(:disabled) { filter: brightness(0.92); }
+.Danger:disabled { opacity: 0.6; cursor: wait; }
+.Secondary { background-color: var(--koi-control); color: var(--koi-text); }
+.Secondary:hover { background-color: var(--koi-control-hover); }
+.Danger:focus-visible, .Secondary:focus-visible { outline: 3px solid var(--koi-text); outline-offset: 2px; }
+.Form p { margin: 0 0 0.75rem; }
+.Field { display: flex; flex-direction: column; gap: 0.3rem; font-weight: 700; }
+.Field input {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--koi-border);
+  border-radius: 8px;
+  background-color: var(--koi-input);
+  color: var(--koi-text);
+  font: inherit;
+  font-weight: normal;
+}
+.Error { margin: 0.5rem 0 0 !important; color: var(--koi-bad); font-weight: 700; }
