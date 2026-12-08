@@ -1,0 +1,73 @@
+.Footer {
+  position: relative;
+  display: block;
+  color: var(--koi-text);
+}
+
+/* Four wave layers, back to front, from accent-tinted to the footer's own colour */
+.Waves {
+  position: relative;
+  height: 110px;
+  overflow: hidden;
+}
+.Wave {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 100%;
+  animation: koiFooterDrift linear infinite;
+}
+.Wave1 { fill: color-mix(in oklab, var(--koi-accent) 45%, var(--koi-page)); opacity: 0.45; animation-duration: 26s; }
+.Wave2 { fill: color-mix(in oklab, var(--koi-accent) 25%, var(--koi-page)); opacity: 0.65; animation-duration: 18s; animation-direction: reverse; }
+.Wave3 { fill: color-mix(in oklab, var(--koi-accent) 12%, var(--koi-page)); opacity: 0.85; animation-duration: 12s; }
+.Wave4 { fill: var(--koi-page); animation-duration: 21s; animation-direction: reverse; }
+@keyframes koiFooterDrift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .Wave { animation: none; }
+}
+
+.Content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 100px;
+  padding: 20px 1rem 24px;
+  background-color: var(--koi-page);
+  text-align: center;
+}
+.Links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+}
+.Link {
+  color: var(--koi-text);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+  opacity: 0.75;
+  transition: opacity 0.2s;
+}
+.Link:hover {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.Link:focus-visible {
+  opacity: 1;
+  outline: 3px solid var(--koi-text);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.Copyright {
+  margin: 0;
+  color: var(--koi-text);
+  opacity: 0.75;
+}

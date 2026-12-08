@@ -302,6 +302,7 @@ function App() {
 | `paletteFor(theme, dark)`, `paletteVars(palette)` | The palette, and as `--koi-*` CSS variables |
 | `THEME_SPECS` | Each variety's blurb, koi colours and harmony |
 | `SettingsIcon`, `GEAR_ICON_MARKUP` | An eight-toothed settings gear in the text colour |
+| `KoiFooter` | The koi footer: layered drifting waves in the theme, links and a copyright line |
 | `DarkModeSwitch` | A sun / moon switch for dark mode, tinted by the theme |
 | `ThemePicker` | Cards for every theme (6 / 4 / 3 / 2 across), with optional live preview |
 | `koiFishForTheme(theme)` | Fish colours for a `KoiPond` stocked with that koi |
