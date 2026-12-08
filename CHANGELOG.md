@@ -1,5 +1,11 @@
 ### Changelog All notable changes to this project will be documented in this file.
 
+### [v0.0.53](https://github.com/JonnyDeates/koi-pool/compare/v0.0.52...v0.0.53)  - (7 December 2026)
+
+#### Fixes
+
+- fix: KoiFooter's links use role=navigation, not &lt;nav&gt; $4 [`#$2`]($2) [`068626b`](https://github.com/JonnyDeates/koi-pool/commit/068626b8373d6c8b608d8e55a590eee4ef4a5123)
+
 ### [v0.0.52](https://github.com/JonnyDeates/koi-pool/compare/v0.0.51...v0.0.52)  - (7 December 2026)
 
 ### [v0.0.51](https://github.com/JonnyDeates/koi-pool/compare/v0.0.50...v0.0.51)  - (7 December 2026)
