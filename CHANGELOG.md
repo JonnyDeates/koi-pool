@@ -1,5 +1,7 @@
 ### Changelog All notable changes to this project will be documented in this file.
 
+### [v0.0.54](https://github.com/JonnyDeates/koi-pool/compare/v0.0.53...v0.0.54)  - (7 December 2026)
+
 ### [v0.0.53](https://github.com/JonnyDeates/koi-pool/compare/v0.0.52...v0.0.53)  - (7 December 2026)
 
 #### Fixes
